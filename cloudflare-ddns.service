@@ -1,0 +1,19 @@
+[Unit]
+Description=Cloudflare DDNS Updater
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/path/to/Scripting
+ExecStart=/usr/bin/python3 /path/to/Scripting/ddns_updater.py
+Restart=always
+RestartSec=10
+
+# Security hardening (optional)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
