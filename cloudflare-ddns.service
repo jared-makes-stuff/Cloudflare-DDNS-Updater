@@ -6,14 +6,19 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=YOUR_USERNAME
-WorkingDirectory=/path/to/Scripting
-ExecStart=/usr/bin/python3 /path/to/Scripting/ddns_updater.py
-Restart=always
-RestartSec=10
+Group=YOUR_PRIMARY_GROUP
+WorkingDirectory=/opt/cloudflare-ddns-updater
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/cloudflare-ddns-updater/ddns_updater.py
+Restart=on-failure
+RestartSec=30
+RestartPreventExitStatus=1
 
-# Security hardening (optional)
+# Security hardening
 NoNewPrivileges=true
 PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
 
 [Install]
 WantedBy=multi-user.target
